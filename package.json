@@ -1,0 +1,52 @@
+{
+  "name": "open0-v2",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "setup": "node scripts/setup.js",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:studio": "prisma studio",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up",
+    "docker:down": "docker-compose down"
+  },
+  "dependencies": {
+    "next": "14.2.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "@prisma/client": "^5.17.0",
+    "@tailwindcss/typography": "^0.5.13",
+    "tailwindcss": "^3.4.6",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.40",
+    "lucide-react": "^0.408.0",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.4.0",
+    "react-live": "^4.1.6",
+    "bullmq": "^5.8.7",
+    "ioredis": "^5.4.1",
+    "js-yaml": "^4.1.0",
+    "axios": "^1.7.2",
+    "react-hot-toast": "^2.4.1",
+    "framer-motion": "^11.3.8",
+    "react-markdown": "^9.0.1",
+    "remark-gfm": "^4.0.0",
+    "prism-react-renderer": "^2.3.1",
+    "react-dropzone": "^14.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.12",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@types/js-yaml": "^4.0.9",
+    "typescript": "^5.5.4",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "14.2.5",
+    "prisma": "^5.17.0"
+  }
+}

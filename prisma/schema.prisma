@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  components  Component[]
+  
+  @@map("projects")
+}
+
+model Component {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  prompt      String
+  code        String
+  framework   String   @default("react")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  projectId   String
+  
+  generations Generation[]
+  
+  @@map("components")
+}
+
+model Generation {
+  id          String   @id @default(cuid())
+  prompt      String
+  code        String
+  model       String
+  status      String   @default("pending") // pending, running, completed, failed
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  component   Component @relation(fields: [componentId], references: [id], onDelete: Cascade)
+  componentId String
+  
+  @@map("generations")
+}
+
+model Queue {
+  id          String   @id @default(cuid())
+  jobId       String   @unique
+  status      String   @default("pending")
+  prompt      String
+  result      String?
+  error       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  @@map("queue")
+}

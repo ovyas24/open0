@@ -1,0 +1,51 @@
+models:
+  local_small:
+    provider: ollama
+    model: llama3.1:8b
+    mode: optimize
+    description: "Local small model for preprocessing and optimization"
+  
+  flash:
+    provider: google
+    model: gemini-1.5-flash
+    key: ${GEMINI_API_KEY}
+    mode: quick
+    description: "Fast model for quick responses and simple tasks"
+  
+  pro:
+    provider: openai
+    model: gpt-4o
+    key: ${OPENAI_API_KEY}
+    mode: heavy
+    description: "Advanced model for complex code generation"
+  
+  claude:
+    provider: anthropic
+    model: claude-3-5-sonnet-20241022
+    key: ${ANTHROPIC_API_KEY}
+    mode: heavy
+    description: "Claude for advanced reasoning and code generation"
+
+routing:
+  quick_tasks:
+    - "simple ui"
+    - "basic component" 
+    - "styling"
+    - "layout"
+  
+  heavy_tasks:
+    - "complex logic"
+    - "full application"
+    - "multiple components"
+    - "state management"
+  
+  optimize_tasks:
+    - "review code"
+    - "improve performance"
+    - "refactor"
+
+settings:
+  max_tokens: 4000
+  temperature: 0.7
+  fallback_to_local: true
+  queue_long_tasks: true
